@@ -79,6 +79,9 @@ const processPost = (post, categoryKey) => {
     }
   }
 
+  const media = post._embedded?.['wp:featuredmedia']?.[0];
+  const socialSource = media?.source_url || firstContentImage || `${SITE_URL}/UGNoticias.png`;
+  const socialImage = forceHttps(socialSource);
   let imageUrl = `${SITE_URL}/UGNoticias.png`;
   if (post.featured_media && post._embedded?.['wp:featuredmedia']?.[0]?.source_url) {
     imageUrl = optimizedImage(forceHttps(post._embedded['wp:featuredmedia'][0].source_url).trim(), 1024);
@@ -110,6 +113,9 @@ const processPost = (post, categoryKey) => {
     title,
     subtitle: excerpt,
     image: imageUrl,
+    socialImage,
+    socialWidth: Number(media?.media_details?.width) || null,
+    socialHeight: Number(media?.media_details?.height) || null,
     categoryKey,
     categoryColor: categoryKey === 'nacionales' ? 'bg-blue-600' :
       categoryKey === 'sanjuan' ? 'bg-red-700' :
@@ -262,15 +268,17 @@ export default function NoticiaPage({ noticia, sidebarNews, currentDate }) {
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`${SITE_URL}/noticia/${cat}/${id}`} />
         <meta property="og:title" content={shortTitle} />
-        <meta property="og:description" content="" />
-        <meta property="og:image" content={noticia.image} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:description" content={noticia.subtitle || noticia.title} />
+        <meta property="og:image" content={noticia.socialImage || noticia.image} />
+        <meta property="og:image:secure_url" content={noticia.socialImage || noticia.image} />
+        <meta property="og:image:alt" content={noticia.title} />
+        {noticia.socialWidth && noticia.socialHeight ? <meta property="og:image:width" content={String(noticia.socialWidth)} /> : null}
+        {noticia.socialWidth && noticia.socialHeight ? <meta property="og:image:height" content={String(noticia.socialHeight)} /> : null}
         <meta property="og:site_name" content="UG Noticias Mineras" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={shortTitle} />
-        <meta name="twitter:description" content="" />
-        <meta name="twitter:image" content={noticia.image} />
+        <meta name="twitter:description" content={noticia.subtitle || noticia.title} />
+        <meta name="twitter:image" content={noticia.socialImage || noticia.image} />
         <meta name="twitter:site" content="@ugnoticiasmin" />
         <link rel="canonical" href={`${SITE_URL}/noticia/${cat}/${id}`} />
         {/* ✅ PRECARGA: la foto principal se pide antes que cualquier otra cosa */}
