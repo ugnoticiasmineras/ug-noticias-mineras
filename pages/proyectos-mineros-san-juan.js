@@ -75,7 +75,7 @@ const ProyectosSanJuan = () => {
             ))}
           </div>
         </section>
-        <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">Datos heredados de la guía compilada a agosto de 2026, pendientes de verificación editorial. Los indicadores cuentan registros, no necesariamente proyectos individuales.</p>
+        <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">Base de agosto de 2026 con revisión documental parcial al 9 de diciembre de 2026. Los indicadores cuentan registros, no necesariamente proyectos individuales.</p>
         <section aria-label="Filtros del Atlas" className="rounded-2xl border border-blue-100 dark:border-blue-900 bg-white dark:bg-gray-800 p-5 mb-6">
           <label className="block font-semibold mb-2" htmlFor="atlas-busqueda">Buscar proyectos</label>
           <input id="atlas-busqueda" type="search" className={control} placeholder="Nombre, empresa, mineral..." value={busqueda} onChange={e => setBusqueda(e.target.value)} />
@@ -143,6 +143,7 @@ const ProyectosSanJuan = () => {
                 <p className="text-gray-700 dark:text-gray-300 mt-3">
                   {proyecto.descripcion}
                 </p>
+                {proyecto.fuente && <a href={proyecto.fuente} target="_blank" rel="noreferrer" className="block mt-3 text-sm underline text-blue-700 dark:text-blue-300">Consultar fuente documental</a>}
               </div>
             </div>
           ))}
