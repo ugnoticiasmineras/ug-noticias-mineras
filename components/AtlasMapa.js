@@ -2,6 +2,11 @@ import { useState } from 'react';
 
 // Coordenadas de referencia, no límites de concesiones.
 const puntos = {
+  "Hualilán": {"lat":-30.736092,"lon":-68.953924,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4555/Actualizaci%C3%B3n%20geol%C3%B3gica%20y%20econ%C3%B3mica%20de%20recursos%20minerales%20de%20Argentina.%20ORO.pdf?isAllowed=y&sequence=1#page=19"},
+  "Gualcamayo": {"lat":-29.718161,"lon":-68.637023,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4555/Actualizaci%C3%B3n%20geol%C3%B3gica%20y%20econ%C3%B3mica%20de%20recursos%20minerales%20de%20Argentina.%20ORO.pdf?isAllowed=y&sequence=1#page=19"},
+  "Vicuña (Josemaría + Filo del Sol)": {"lat":-28.434585,"lon":-69.55194,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4555/Actualizaci%C3%B3n%20geol%C3%B3gica%20y%20econ%C3%B3mica%20de%20recursos%20minerales%20de%20Argentina.%20ORO.pdf?isAllowed=y&sequence=1#page=19"},
+  "Pascua-Lama": {"lat":-29.325,"lon":-70.00278,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4555/Actualizaci%C3%B3n%20geol%C3%B3gica%20y%20econ%C3%B3mica%20de%20recursos%20minerales%20de%20Argentina.%20ORO.pdf?isAllowed=y&sequence=1#page=19"},
+  "Altar": {"lat":-31.47333,"lon":-70.5175,"fuente":"https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp24533.html"},
   Veladero: {lat:-29.36833, lon:-69.95222, fuente:'https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp339.html'},
   'Los Azules': {lat:-(31+6/60+25/3600), lon:-(70+13/60+25/3600), fuente:'https://s21.q4cdn.com/390685383/files/technical_reports/los_azules/McEwen_NI43-101_TR_Los_Azules_Nov_2025.pdf#page=54'}
 };
@@ -10,7 +15,7 @@ const merc = lat => Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
 const tile = (lat,lon,z) => [(lon+180)/360*2**z,(1-merc(lat)/Math.PI)/2*2**z];
 export default function AtlasMapa({proyectos, etapaDe}) {
   const [zoom,setZoom]=useState(6);
-  const [centro,setCentro]=useState([-30.7,-69.1]);
+  const [centro,setCentro]=useState([-30.2,-69.0]);
   const [seleccion,setSeleccion]=useState('');
   const [cx,cy]=tile(centro[0],centro[1],zoom);
   const x0=Math.floor(cx)-2,y0=Math.floor(cy)-2;
@@ -22,18 +27,18 @@ export default function AtlasMapa({proyectos, etapaDe}) {
     <h2 className="text-xl font-bold mb-2">Mapa de proyectos</h2>
     <p className="text-sm mb-3">{ubicados.length} de {proyectos.length} registros visibles con coordenadas documentadas. Cobertura inicial parcial.</p>
     <div className="flex flex-wrap gap-2 mb-3">
-      {[['Acercar',()=>setZoom(z=>Math.min(10,z+1))],['Alejar',()=>setZoom(z=>Math.max(5,z-1))],['Norte',()=>mover(1,0)],['Sur',()=>mover(-1,0)],['Oeste',()=>mover(0,-1)],['Este',()=>mover(0,1)],['Restablecer',()=>{setZoom(6);setCentro([-30.7,-69.1]);}]].map(([label,fn])=><button key={label} type="button" onClick={fn} className="border rounded px-3 py-2 text-sm">{label}</button>)}
+      {[['Acercar',()=>setZoom(z=>Math.min(10,z+1))],['Alejar',()=>setZoom(z=>Math.max(5,z-1))],['Norte',()=>mover(1,0)],['Sur',()=>mover(-1,0)],['Oeste',()=>mover(0,-1)],['Este',()=>mover(0,1)],['Restablecer',()=>{setZoom(6);setCentro([-30.2,-69.0]);}]].map(([label,fn])=><button key={label} type="button" onClick={fn} className="border rounded px-3 py-2 text-sm">{label}</button>)}
     </div>
     <div className="relative overflow-hidden rounded-xl bg-slate-200" style={{height:420}}>
       <div className="absolute" style={{left:'50%',top:'50%',width:0,height:0}}>
         {tiles.filter(([x,y])=>x>=0&&y>=0&&x<2**zoom&&y<2**zoom).map(([x,y])=><img key={zoom+'/'+x+'/'+y} alt="" draggable={false} src={'https://tile.openstreetmap.org/'+zoom+'/'+x+'/'+y+'.png'} style={{position:'absolute',left:(x-cx)*256,top:(y-cy)*256,width:256,height:256,maxWidth:'none'}} />)}
-        {ubicados.map(p=>{const q=puntos[p.nombre];const [x,y]=tile(q.lat,q.lon,zoom);return <button key={p.nombre} type="button" title={p.nombre} aria-label={p.nombre} onClick={()=>setSeleccion(p.nombre)} style={{position:'absolute',left:(x-cx)*256,top:(y-cy)*256,transform:'translate(-50%,-50%)',background:colores[etapaDe(p)]||'#475569',width:24,height:24,border:'3px solid white',borderRadius:'50%',boxShadow:'0 1px 5px #333',zIndex:2}}/>;})}
+        {ubicados.map(p=>{const q=puntos[p.nombre];const [x,y]=tile(q.lat,q.lon,zoom);return <button key={p.nombre} type="button" title={p.nombre} aria-label={p.nombre} onClick={()=>setSeleccion(p.nombre)} style={{position:'absolute',left:(x-cx)*256,top:(y-cy)*256,transform:'translate(-50%,-50%)',background:colores[etapaDe(p)]||'#475569',width:24,height:24,border:'3px solid white',borderRadius:'50%',boxShadow:'0 1px 5px #333',zIndex:2}}><span style={{position:'absolute',left:22,top:-4,background:'white',color:'#172554',fontSize:11,padding:'2px 4px',borderRadius:4,whiteSpace:'nowrap'}}>{p.nombre.startsWith('Vicuña')?'Josemaría':p.nombre}</span></button>;})}
       </div>
       <a className="absolute bottom-0 right-0 bg-white text-xs text-blue-900 px-2 py-1" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
     </div>
     <div className="flex flex-wrap gap-3 mt-3 text-xs">{Object.entries(colores).map(([label,color])=><span key={label}><span style={{background:color,display:'inline-block',width:10,height:10,borderRadius:'50%',marginRight:4}}/>{label}</span>)}</div>
     <div className="flex flex-wrap gap-2 mt-3">{ubicados.map(p=><button key={p.nombre} type="button" className="border rounded px-3 py-2" onClick={()=>{setSeleccion(p.nombre);setCentro([puntos[p.nombre].lat,puntos[p.nombre].lon]);}}>{p.nombre}</button>)}</div>
     {activo&&<article className="mt-4 border rounded-xl p-4"><h3 className="font-bold">{activo.nombre}</h3><p>{activo.mineral} · {activo.estado}</p><p>{activo.empresa}</p><p className="text-sm mt-2">{activo.descripcion}</p><a className="underline text-sm" href={puntos[activo.nombre].fuente} target="_blank" rel="noreferrer">Fuente de coordenadas</a></article>}
-    <p className="text-xs mt-3">Ubicaciones de referencia. Las etapas provienen de la base heredada, pendiente de actualización.</p>
+    <p className="text-xs mt-3">Vicuña se representa por el depósito Josemaría; Altar por Quebrada de la Mina. Ubicaciones de referencia. Las etapas provienen de la base heredada, pendiente de actualización.</p>
   </section>;
 }
