@@ -1,4 +1,5 @@
-// Datos heredados de la guía existente; pendientes de verificación editorial.
+// Datos heredados de agosto de 2026; revisión parcial IPEEM: 9 de diciembre de 2026.
+// Fuente: https://web.sanjuan.gob.ar/ipeem/?page_id=129
 export const proyectos = [
     {
       nombre: "Veladero",
@@ -140,9 +141,9 @@ export const proyectos = [
       nombre: "Jagüelito",
       ubicacion: "Distrito Valle del Cura, Departamento Iglesia",
       mineral: "Oro y plata",
-      empresa: "Propiedad del IPEEM – en licitación",
-      estado: "En proceso de concesión",
-      descripcion: "Depósito epitermal de alta sulfuración, similar a Veladero. Ha sido explorado por Peñoles, Minera IRL y Austral Gold. Actualmente en concurso público."
+      empresa: "SDIM Argentina Exploration and Mining S.A.U. / Montañeses Desarrollo S.A. / Enset Construcciones",
+      estado: "Exploración (contrato vigente según IPEEM)",
+      descripcion: "Depósito epitermal de alta sulfuración, similar a Veladero. Ha sido explorado por Peñoles, Minera IRL y Austral Gold. El IPEEM informa un contrato de exploración vigente; el avance operativo requiere verificación adicional."
     },
     {
       nombre: "La Ortiga",
@@ -175,5 +176,37 @@ export const proyectos = [
       empresa: "Barrick Gold",
       estado: "Suspendido / cuidado y mantenimiento",
       descripcion: "Proyecto binacional suspendido del lado chileno por sanciones ambientales y factores económicos. El lado argentino permanece bajo cuidado y mantenimiento; su infraestructura se considera un activo potencial para futuros desarrollos de la región."
-    }
-  ];
+    },
+{
+  "nombre": "Santa Bárbara",
+  "ubicacion": "Departamento Calingasta",
+  "mineral": "Sin verificar",
+  "empresa": "Aurora Mining",
+  "estado": "Exploración (contrato vigente según IPEEM)",
+  "descripcion": "Área minera incluida en el listado oficial del IPEEM con contrato de exploración vigente. Mineralización y avance operativo pendientes de verificación."
+},
+{
+  "nombre": "Río Cenicero",
+  "ubicacion": "Departamento Calingasta",
+  "mineral": "Sin verificar",
+  "empresa": "Peregrine Argentina S.A.",
+  "estado": "Exploración (contrato vigente según IPEEM)",
+  "descripcion": "Área minera incluida en el listado oficial del IPEEM con contrato de exploración vigente. Mineralización y avance operativo pendientes de verificación."
+},
+{
+  "nombre": "Vanesa I y II",
+  "ubicacion": "Departamento Calingasta",
+  "mineral": "Sin verificar",
+  "empresa": "Fortescue Argentina SAU",
+  "estado": "Exploración (contrato vigente según IPEEM)",
+  "descripcion": "Área minera incluida en el listado oficial del IPEEM con contrato de exploración vigente. Mineralización y avance operativo pendientes de verificación."
+},
+{
+  "nombre": "Ayén – Relincho",
+  "ubicacion": "Departamento Ullum",
+  "mineral": "Sin verificar",
+  "empresa": "Golden Mining S.A.",
+  "estado": "Exploración (contrato vigente según IPEEM)",
+  "descripcion": "Área minera incluida en el listado oficial del IPEEM con contrato de exploración vigente. Mineralización y avance operativo pendientes de verificación."
+}
+];
