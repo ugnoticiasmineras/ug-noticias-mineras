@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 // Coordenadas de referencia, no límites de concesiones.
 const puntos = {
+  "TMT (Toro-Malambo-Tambo)": {lat:-29.19493,lon:-69.68928,fuente:"https://energyia.ar/energydata/proyectos/toro-malambo-tambo-san-juan-cobre"},
   "Amarillo II": {lat:-29.2853949561,lon:-69.9853501587,fuente:"https://web.sanjuan.gob.ar/ipeem/wp-content/uploads/sites/13/2021/10/Presentacion-IPEEM-Tierra-Minera-Septiembre-2021-v2.pdf#page=8"},
   "Los Despoblados y Zaat": {lat:-29.4225306298,lon:-69.8568156123,fuente:"https://web.sanjuan.gob.ar/ipeem/wp-content/uploads/sites/13/2021/10/Presentacion-IPEEM-Tierra-Minera-Septiembre-2021-v2.pdf#page=8"},
   "Luna Huasi": {"lat":-28.41944,"lon":-69.62305,"fuente":"https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp25907.html"},
