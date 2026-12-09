@@ -2,6 +2,11 @@ import { useState } from 'react';
 
 // Coordenadas de referencia, no límites de concesiones.
 const puntos = {
+  "Casposo": {"lat":-31.20805,"lon":-69.635,"fuente":"https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp11336.html"},
+  "Pachón": {"lat":-31.755,"lon":-70.43,"fuente":"https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp3206.html"},
+  "Del Carmen": {"lat":-30.009444444444444,"lon":-69.915,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4556/Base%20de%20datos%20de%20yacimientos%20de%20la%20Rep%C3%BAblica%20Argentina.%20Informe%20anual%202024.pdf?isAllowed=y&sequence=1#page=15"},
+  "Jagüelito": {"lat":-29.7625,"lon":-69.60027777777778,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4556/Base%20de%20datos%20de%20yacimientos%20de%20la%20Rep%C3%BAblica%20Argentina.%20Informe%20anual%202024.pdf?isAllowed=y&sequence=1#page=15"},
+  "La Ortiga": {"lat":-29.25111111111111,"lon":-69.85749999999999,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4556/Base%20de%20datos%20de%20yacimientos%20de%20la%20Rep%C3%BAblica%20Argentina.%20Informe%20anual%202024.pdf?isAllowed=y&sequence=1#page=15"},
   "Hualilán": {"lat":-30.736092,"lon":-68.953924,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4555/Actualizaci%C3%B3n%20geol%C3%B3gica%20y%20econ%C3%B3mica%20de%20recursos%20minerales%20de%20Argentina.%20ORO.pdf?isAllowed=y&sequence=1#page=19"},
   "Gualcamayo": {"lat":-29.718161,"lon":-68.637023,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4555/Actualizaci%C3%B3n%20geol%C3%B3gica%20y%20econ%C3%B3mica%20de%20recursos%20minerales%20de%20Argentina.%20ORO.pdf?isAllowed=y&sequence=1#page=19"},
   "Vicuña (Josemaría + Filo del Sol)": {"lat":-28.434585,"lon":-69.55194,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4555/Actualizaci%C3%B3n%20geol%C3%B3gica%20y%20econ%C3%B3mica%20de%20recursos%20minerales%20de%20Argentina.%20ORO.pdf?isAllowed=y&sequence=1#page=19"},
