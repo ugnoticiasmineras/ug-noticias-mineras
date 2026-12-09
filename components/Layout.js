@@ -110,6 +110,11 @@ export default function Layout({ children, currentDate }) {
                   Bolsa de Trabajo
                 </a>
               </Link>
+              <Link href="/proyectos-mineros-san-juan" legacyBehavior>
+                <a className={`block px-4 py-2 text-sm rounded-full text-white font-semibold ${activeCategory === 'atlas' ? 'bg-red-600' : 'bg-blue-600 hover:bg-blue-700'}`}>
+                  Atlas Minero
+                </a>
+              </Link>
             </nav>
           </div>
         </div>
@@ -199,6 +204,11 @@ export default function Layout({ children, currentDate }) {
             <Link href="/bolsa-trabajo" legacyBehavior>
               <a className={`px-4 py-1.5 text-sm rounded-full text-white font-semibold ${activeCategory === 'bolsa' ? 'bg-gradient-to-r from-red-500 to-red-600' : 'bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900'}`}>
                 Bolsa de Trabajo
+              </a>
+            </Link>
+            <Link href="/proyectos-mineros-san-juan" legacyBehavior>
+              <a className={`px-4 py-1.5 text-sm rounded-full text-white font-semibold ${activeCategory === 'atlas' ? 'bg-gradient-to-r from-red-500 to-red-600' : 'bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900'}`}>
+                Atlas Minero
               </a>
             </Link>
           </div>
