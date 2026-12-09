@@ -1,6 +1,7 @@
 // pages/proyectos-mineros-san-juan.js
 import Head from 'next/head';
 import { useState } from 'react';
+import AtlasMapa from '../components/AtlasMapa';
 import Link from 'next/link';
 import Layout from '../components/Layout';
 import { proyectos } from '../data/proyectos-mineros-san-juan';
@@ -99,6 +100,7 @@ const ProyectosSanJuan = () => {
             <button type="button" onClick={limpiar} className="rounded-lg border border-blue-500 text-blue-700 dark:text-blue-200 px-4 py-2">Limpiar filtros</button>
           </div>
         </section>
+        <AtlasMapa proyectos={visibles} etapaDe={etapaDe} />
         {visibles.length === 0 && <p className="p-6 text-center">No hay resultados. Probá otros filtros.</p>}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {visibles.map((proyecto) => (
