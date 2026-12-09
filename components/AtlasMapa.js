@@ -34,7 +34,7 @@ export default function AtlasMapa({proyectos, etapaDe}) {
     let baseline=0;
     const distance=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
     const start=e=>{if(e.touches.length===2){baseline=distance(e);if(e.cancelable)e.preventDefault();}};
-    const move=e=>{if(e.touches.length!==2)return;if(e.cancelable)e.preventDefault();const d=distance(e);if(!baseline){baseline=d;return;}if(d>baseline*1.35){setZoom(z=>Math.min(13,z+1));baseline=d;}else if(d<baseline/1.35){setZoom(z=>Math.max(5,z-1));baseline=d;}};
+    const move=e=>{if(e.touches.length!==2)return;if(e.cancelable)e.preventDefault();const d=distance(e);if(!baseline){baseline=d;return;}if(d>baseline*1.25){setZoom(z=>Math.min(13,z+1));baseline=d;}else if(d<baseline/1.25){setZoom(z=>Math.max(5,z-1));baseline=d;}};
     const end=()=>{baseline=0;};
     el.addEventListener('touchstart',start,{passive:false});
     el.addEventListener('touchmove',move,{passive:false});
@@ -58,7 +58,7 @@ export default function AtlasMapa({proyectos, etapaDe}) {
     <div className="flex flex-wrap gap-2 mb-3">
       {[['Norte',()=>mover(1,0)],['Sur',()=>mover(-1,0)],['Oeste',()=>mover(0,-1)],['Este',()=>mover(0,1)],['Ver todos los proyectos',todos]].map(([label,fn])=><button key={label} type="button" onClick={fn} className="border rounded px-3 py-2 text-sm">{label}</button>)}
     </div>
-    <div ref={mapRef} className="relative overflow-hidden rounded-xl bg-slate-200" style={{height:420,touchAction:"pan-y"}}>
+    <div ref={mapRef} className="relative overflow-hidden rounded-xl bg-slate-200" style={{height:420,touchAction:"none"}}>
       <div className="absolute" style={{left:'50%',top:'50%',width:0,height:0}}>
         {tiles.filter(([x,y])=>x>=0&&y>=0&&x<2**zoom&&y<2**zoom).map(([x,y])=><img key={zoom+'/'+x+'/'+y} alt="" draggable={false} src={'https://tile.openstreetmap.org/'+zoom+'/'+x+'/'+y+'.png'} style={{position:'absolute',left:(x-cx)*256,top:(y-cy)*256,width:256,height:256,maxWidth:'none'}} />)}
         {(activo?[activo]:ubicados).map(p=>{const q=puntos[p.nombre];const [x,y]=tile(q.lat,q.lon,zoom);return <button key={p.nombre} type="button" title={p.nombre} aria-label={p.nombre} onClick={()=>elegir(p.nombre)} style={{position:'absolute',left:(x-cx)*256,top:(y-cy)*256,transform:'translate(-50%,-50%)',background:colores[etapaDe(p)]||'#475569',width:activo?24:12,height:activo?24:12,border:activo?'3px solid white':'2px solid white',borderRadius:'50%',boxShadow:'0 1px 5px #333',zIndex:2}}>{activo&&<span style={{position:'absolute',left:'50%',transform:'translateX(-50%)',bottom:28,maxWidth:220,textAlign:'center',background:'white',color:'#172554',fontSize:11,padding:'2px 4px',borderRadius:4,whiteSpace:'normal',width:'max-content'}}>{p.nombre.startsWith('Vicuña')?'Josemaría':p.nombre}</span>}</button>;})}

@@ -79,6 +79,9 @@ const processPost = (post, categoryKey) => {
     }
   }
 
+  const media = post._embedded?.['wp:featuredmedia']?.[0];
+  const socialSource = media?.source_url || firstContentImage || `${SITE_URL}/UGNoticias.png`;
+  const socialImage = forceHttps(socialSource);
   let imageUrl = `${SITE_URL}/UGNoticias.png`;
   if (post.featured_media && post._embedded?.['wp:featuredmedia']?.[0]?.source_url) {
     imageUrl = optimizedImage(forceHttps(post._embedded['wp:featuredmedia'][0].source_url).trim(), 1024);
@@ -110,6 +113,9 @@ const processPost = (post, categoryKey) => {
     title,
     subtitle: excerpt,
     image: imageUrl,
+    socialImage,
+    socialWidth: Number(media?.media_details?.width) || null,
+    socialHeight: Number(media?.media_details?.height) || null,
     categoryKey,
     categoryColor: categoryKey === 'nacionales' ? 'bg-blue-600' :
       categoryKey === 'sanjuan' ? 'bg-red-700' :
@@ -237,18 +243,18 @@ export default function NoticiaPage({ noticia, sidebarNews, currentDate }) {
   }
 
   const shareOnWhatsApp = () => {
-    const url = encodeURIComponent(`${SITE_URL}/noticia/${cat}/${id}`);
+    const url = encodeURIComponent(`${SITE_URL}/noticia/${noticia.categoryKey}/${noticia.id}`);
     const title = encodeURIComponent(noticia.title);
     window.open(`https://wa.me/?text=${title}%20${url}`, '_blank');
   };
 
   const shareOnFacebook = () => {
-    const url = encodeURIComponent(`${SITE_URL}/noticia/${cat}/${id}`);
+    const url = encodeURIComponent(`${SITE_URL}/noticia/${noticia.categoryKey}/${noticia.id}`);
     window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'width=600,height=400');
   };
 
   const shareOnLinkedIn = () => {
-    const url = encodeURIComponent(`${SITE_URL}/noticia/${cat}/${id}`);
+    const url = encodeURIComponent(`${SITE_URL}/noticia/${noticia.categoryKey}/${noticia.id}`);
     window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'width=600,height=400');
   };
 
@@ -260,19 +266,21 @@ export default function NoticiaPage({ noticia, sidebarNews, currentDate }) {
         <title>{noticia.title} – UG Noticias Mineras</title>
         <meta name="description" content={noticia.subtitle || 'Noticias del sector minero argentino'} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`${SITE_URL}/noticia/${cat}/${id}`} />
+        <meta property="og:url" content={`${SITE_URL}/noticia/${noticia.categoryKey}/${noticia.id}`} />
         <meta property="og:title" content={shortTitle} />
-        <meta property="og:description" content="" />
-        <meta property="og:image" content={noticia.image} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:description" content={noticia.subtitle || noticia.title} />
+        <meta property="og:image" content={noticia.socialImage || noticia.image} />
+        <meta property="og:image:secure_url" content={noticia.socialImage || noticia.image} />
+        <meta property="og:image:alt" content={noticia.title} />
+        {noticia.socialWidth && noticia.socialHeight ? <meta property="og:image:width" content={String(noticia.socialWidth)} /> : null}
+        {noticia.socialWidth && noticia.socialHeight ? <meta property="og:image:height" content={String(noticia.socialHeight)} /> : null}
         <meta property="og:site_name" content="UG Noticias Mineras" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={shortTitle} />
-        <meta name="twitter:description" content="" />
-        <meta name="twitter:image" content={noticia.image} />
+        <meta name="twitter:description" content={noticia.subtitle || noticia.title} />
+        <meta name="twitter:image" content={noticia.socialImage || noticia.image} />
         <meta name="twitter:site" content="@ugnoticiasmin" />
-        <link rel="canonical" href={`${SITE_URL}/noticia/${cat}/${id}`} />
+        <link rel="canonical" href={`${SITE_URL}/noticia/${noticia.categoryKey}/${noticia.id}`} />
         {/* ✅ PRECARGA: la foto principal se pide antes que cualquier otra cosa */}
         {noticia.image && <link rel="preload" as="image" href={noticia.image} fetchpriority="high" />}
         {/* ✅ JSON-LD Schema: NewsArticle */}
@@ -540,7 +548,19 @@ export async function getStaticProps({ params }) {
     if (!response.ok) return { notFound: true };
     const posts = await response.json();
     if (posts.length === 0) return { notFound: true };
-    const noticia = processPost(posts[0], cat);
+    const post = posts[0];
+    if (post.featured_media && !post._embedded?.['wp:featuredmedia']?.[0]?.source_url) {
+      try {
+        const mediaResponse = await fetch(`${WORDPRESS_API_URL}/media/${post.featured_media}`, { headers });
+        if (mediaResponse.ok) {
+          const media = await mediaResponse.json();
+          if (media.source_url) post._embedded = { ...post._embedded, 'wp:featuredmedia': [media] };
+        }
+      } catch (error) {
+        // Preserve article availability when the media API is unavailable.
+      }
+    }
+    const noticia = processPost(post, cat);
 
     // ✅ 2) Sidebar EN PARALELO y SIN _embed (mucho más rápido)
     const results = await Promise.all(
