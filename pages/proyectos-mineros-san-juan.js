@@ -1,12 +1,42 @@
 // pages/proyectos-mineros-san-juan.js
 import Head from 'next/head';
+import { useState } from 'react';
 import Link from 'next/link';
 import Layout from '../components/Layout';
 import { proyectos } from '../data/proyectos-mineros-san-juan';
 
 const SITE_URL = 'https://ugnoticiasmineras.com';
 
+const normalizar = (valor) => valor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const departamentos = ['Iglesia', 'Calingasta', 'Jáchal', 'Ullum'];
+const departamentoDe = (p) => departamentos.find(d => normalizar(p.ubicacion).includes(normalizar(d))) || 'Sin precisar';
+const etapaDe = (p) => {
+  const e = normalizar(p.estado);
+  if (e.startsWith('operacion')) return 'Operación';
+  if (e.includes('suspendido')) return 'Suspendido';
+  if (e.includes('construccion')) return 'Construcción / preparación';
+  if (e.includes('exploracion') && !e.includes('reactivacion')) return 'Exploración';
+  if (e.includes('concesion')) return 'Concesión';
+  return 'Estudios / evaluación';
+};
+const minerales = ['Cobre', 'Oro', 'Plata', 'Molibdeno'];
+const etapas = [...new Set(proyectos.map(etapaDe))];
+
 const ProyectosSanJuan = () => {
+  const [busqueda, setBusqueda] = useState('');
+  const [departamento, setDepartamento] = useState('');
+  const [mineral, setMineral] = useState('');
+  const [etapa, setEtapa] = useState('');
+  const [empresa, setEmpresa] = useState('');
+  const visibles = proyectos.filter(p =>
+    normalizar(Object.values(p).join(' ')).includes(normalizar(busqueda.trim())) &&
+    (!departamento || departamentoDe(p) === departamento) &&
+    (!mineral || normalizar(p.mineral).includes(normalizar(mineral))) &&
+    (!etapa || etapaDe(p) === etapa) &&
+    (!empresa || p.empresa === empresa)
+  );
+  const limpiar = () => { setBusqueda(''); setDepartamento(''); setMineral(''); setEtapa(''); setEmpresa(''); };
+  const control = 'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 px-3 py-2 focus:ring-2 focus:ring-blue-500';
 
 
   return (
@@ -26,27 +56,54 @@ const ProyectosSanJuan = () => {
         <meta name="twitter:image" content={`${SITE_URL}/logo.png`} />
         <link rel="canonical" href={`${SITE_URL}/proyectos-mineros-san-juan`} />
       </Head>
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        <h1 className="text-3xl md:text-4xl font-bold text-blue-900 dark:text-blue-100 mb-6">
-          Mapa de Proyectos Mineros de San Juan 2026
-        </h1>
-        <p className="text-gray-700 dark:text-gray-300 mb-4">
-          San Juan alberga algunos de los proyectos mineros más relevantes de Argentina y Sudamérica,
-          con presencia de oro, plata, cobre y litio. Esta guía técnica reúne información actualizada
-          sobre operadores, ubicación, estado de desarrollo y contexto geológico de más de 20 proyectos
-          en los departamentos de Iglesia, Calingasta, Jáchal y Ullum, incluyendo los primeros proyectos
-          aprobados bajo el régimen RIGI.
-        </p>
-        <p className="text-sm text-gray-500 dark:text-gray-400 italic mb-6">
-          Información compilada a agosto de 2026 a partir de fuentes públicas (comunicados de compañías,
-          Secretaría de Minería de San Juan y organismos provinciales). El estado de los proyectos puede
-          variar según estudios, aprobaciones ambientales y decisiones de inversión.
-        </p>
-        <div className="bg-gradient-to-r from-blue-900 to-blue-700 h-1 w-24 mb-8"></div>
-        <div className="space-y-8">
-          {proyectos.map((proyecto, index) => (
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <section className="rounded-2xl bg-gradient-to-br from-blue-950 to-blue-700 text-white p-6 md:p-10 mb-6">
+          <p className="text-sm font-semibold tracking-widest uppercase text-blue-200">UG Noticias Mineras · San Juan</p>
+          <h1 className="text-3xl md:text-5xl font-bold mt-3 mb-4">Atlas Minero de San Juan</h1>
+          <p className="max-w-3xl text-blue-100">Explorá los proyectos mineros de la provincia por mineral, departamento, empresa y etapa de desarrollo.</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-7">
+            {[
+              ['Registros', proyectos.length],
+              ['En operación', proyectos.filter(p => etapaDe(p) === 'Operación').length],
+              ['Con cobre', proyectos.filter(p => normalizar(p.mineral).includes('cobre')).length],
+              ['Con oro', proyectos.filter(p => normalizar(p.mineral).includes('oro')).length]
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-xl bg-white/10 p-4">
+                <p className="text-3xl font-bold">{value}</p><p className="text-sm text-blue-100">{label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">Datos heredados de la guía compilada a agosto de 2026, pendientes de verificación editorial. Los indicadores cuentan registros, no necesariamente proyectos individuales.</p>
+        <section aria-label="Filtros del Atlas" className="rounded-2xl border border-blue-100 dark:border-blue-900 bg-white dark:bg-gray-800 p-5 mb-6">
+          <label className="block font-semibold mb-2" htmlFor="atlas-busqueda">Buscar proyectos</label>
+          <input id="atlas-busqueda" type="search" className={control} placeholder="Nombre, empresa, mineral..." value={busqueda} onChange={e => setBusqueda(e.target.value)} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+            {[
+              ['Departamento', departamento, setDepartamento, [...departamentos, 'Sin precisar']],
+              ['Mineral', mineral, setMineral, minerales],
+              ['Etapa', etapa, setEtapa, etapas],
+              ['Empresa', empresa, setEmpresa, [...new Set(proyectos.map(p => p.empresa))].sort()]
+            ].map(([label, value, setter, opciones]) => (
+              <label key={label} className="block text-sm font-semibold min-w-0">
+                {label}
+                <select className={control + ' mt-1'} value={value} onChange={e => setter(e.target.value)}>
+                  <option value="">Todas las opciones</option>
+                  {opciones.map(o => <option key={o} value={o}>{o}</option>)}
+                </select>
+              </label>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
+            <p role="status" className="text-sm text-gray-600 dark:text-gray-300">{visibles.length} de {proyectos.length} registros</p>
+            <button type="button" onClick={limpiar} className="rounded-lg border border-blue-500 text-blue-700 dark:text-blue-200 px-4 py-2">Limpiar filtros</button>
+          </div>
+        </section>
+        {visibles.length === 0 && <p className="p-6 text-center">No hay resultados. Probá otros filtros.</p>}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {visibles.map((proyecto) => (
             <div
-              key={index}
+              key={proyecto.nombre}
               className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-blue-100 dark:border-blue-900 overflow-hidden"
             >
               <div className="p-6">
@@ -96,7 +153,7 @@ const ProyectosSanJuan = () => {
           </Link>
         </div>
         <p className="mt-6 text-sm text-gray-500 dark:text-gray-400 italic text-center">
-          Última actualización: {new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })}
+          Fecha de compilación declarada: agosto de 2026.
         </p>
       </div>
     </Layout>
