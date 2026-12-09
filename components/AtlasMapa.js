@@ -3,7 +3,7 @@ import { useState } from 'react';
 // Coordenadas de referencia, no límites de concesiones.
 const puntos = {
   "TMT (Toro-Malambo-Tambo)": {lat:-29.19493,lon:-69.68928,fuente:"https://energyia.ar/energydata/proyectos/toro-malambo-tambo-san-juan-cobre"},
-  "Amarillo II": {lat:-29.2853949561,lon:-69.9853501587,fuente:"https://web.sanjuan.gob.ar/ipeem/wp-content/uploads/sites/13/2021/10/Presentacion-IPEEM-Tierra-Minera-Septiembre-2021-v2.pdf#page=8"},
+  "Amarillo II, Los Despoblados y Zaat": {lat:-29.2853949561,lon:-69.9853501587,fuente:"https://web.sanjuan.gob.ar/ipeem/wp-content/uploads/sites/13/2021/10/Presentacion-IPEEM-Tierra-Minera-Septiembre-2021-v2.pdf#page=8"},
   "Los Despoblados y Zaat": {lat:-29.4225306298,lon:-69.8568156123,fuente:"https://web.sanjuan.gob.ar/ipeem/wp-content/uploads/sites/13/2021/10/Presentacion-IPEEM-Tierra-Minera-Septiembre-2021-v2.pdf#page=8"},
   "Luna Huasi": {"lat":-28.41944,"lon":-69.62305,"fuente":"https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp25907.html"},
   "Chita": {"lat":-30.548957,"lon":-69.52001,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4555/Actualizaci%C3%B3n%20geol%C3%B3gica%20y%20econ%C3%B3mica%20de%20recursos%20minerales%20de%20Argentina.%20ORO.pdf?isAllowed=y&sequence=1#page=19"},
@@ -37,7 +37,7 @@ export default function AtlasMapa({proyectos, etapaDe}) {
   const mover=(dy,dx)=>setCentro(([lat,lon])=>[Math.max(-60,Math.min(0,lat+dy*2**(6-zoom))),Math.max(-100,Math.min(-40,lon+dx*2**(6-zoom)))]);
   return <section aria-label="Mapa geográfico de proyectos" className="mb-6 rounded-2xl border border-blue-100 dark:border-blue-900 bg-white dark:bg-gray-800 p-4">
     <h2 className="text-xl font-bold mb-2">Mapa de proyectos</h2>
-    <p className="text-sm mb-3">{ubicados.length} de {proyectos.length} registros visibles con coordenadas documentadas. Cobertura parcial; coordenadas históricas en revisión.</p>
+    <p className="text-sm mb-3">{ubicados.length} de {proyectos.length} registros visibles con ubicaciones de referencia. Cobertura parcial; coordenadas históricas en revisión. Los demás registros se describen debajo del mapa.</p>
     <div className="flex flex-wrap gap-2 mb-3">
       {[['Acercar',()=>setZoom(z=>Math.min(10,z+1))],['Alejar',()=>setZoom(z=>Math.max(5,z-1))],['Norte',()=>mover(1,0)],['Sur',()=>mover(-1,0)],['Oeste',()=>mover(0,-1)],['Este',()=>mover(0,1)],['Restablecer',()=>{setZoom(6);setCentro([-30.2,-69.0]);}]].map(([label,fn])=><button key={label} type="button" onClick={fn} className="border rounded px-3 py-2 text-sm">{label}</button>)}
     </div>
@@ -51,6 +51,6 @@ export default function AtlasMapa({proyectos, etapaDe}) {
     <div className="flex flex-wrap gap-3 mt-3 text-xs">{Object.entries(colores).map(([label,color])=><span key={label}><span style={{background:color,display:'inline-block',width:10,height:10,borderRadius:'50%',marginRight:4}}/>{label}</span>)}</div>
     <div className="flex flex-wrap gap-2 mt-3">{ubicados.map(p=><button key={p.nombre} type="button" className="border rounded px-3 py-2" onClick={()=>{setSeleccion(p.nombre);setCentro([puntos[p.nombre].lat,puntos[p.nombre].lon]);}}>{p.nombre}</button>)}</div>
     {activo&&<article className="mt-4 border rounded-xl p-4"><h3 className="font-bold">{activo.nombre}</h3><p>{activo.mineral} · {activo.estado}</p><p>{activo.empresa}</p><p className="text-sm mt-2">{activo.descripcion}</p><a className="underline text-sm" href={puntos[activo.nombre].fuente} target="_blank" rel="noreferrer">Fuente de coordenadas</a></article>}
-    <p className="text-xs mt-3">Vicuña se representa por el depósito Josemaría; Altar por Quebrada de la Mina. Amarillo II y Los Despoblados y Zaat se representan por los centros de Amarillos II y LD II respectivamente. Ubicaciones de referencia. Las etapas provienen de la base heredada, pendiente de actualización.</p>
+    <p className="text-xs mt-3">Vicuña se representa por el depósito Josemaría; Altar por Quebrada de la Mina. La ficha agrupada de Amarillo II, Los Despoblados y Zaat se representa por el centro de Amarillos II. Ubicaciones de referencia. Las etapas provienen de la base heredada, pendiente de actualización.</p>
   </section>;
 }
