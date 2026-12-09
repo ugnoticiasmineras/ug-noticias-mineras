@@ -41,7 +41,7 @@ const ProyectosSanJuan = () => {
 
 
   return (
-    <Layout currentDate={new Date().toISOString()}>
+    <Layout activeCategory="atlas" currentDate={new Date().toISOString()}>
       <Head>
         <title>Mapa de Proyectos Mineros de San Juan 2026 | UG Noticias Mineras</title>
         <meta name="description" content="Guía técnica actualizada 2026 de los proyectos mineros en San Juan: Veladero, Los Azules (RIGI), Vicuña (Josemaría + Filo del Sol), Hualilán, Casposo y más. Empresas, ubicación, estado y recursos." />
