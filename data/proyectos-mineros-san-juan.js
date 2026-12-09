@@ -3,11 +3,12 @@
 export const proyectos = [
     {
       nombre: "Veladero",
+      fuente: "https://monitor-rigi-desip-iiep.github.io/RIGI/aprobados.html",
       ubicacion: "Departamento Iglesia (Valle del Cura)",
       mineral: "Oro y plata",
       empresa: "Barrick Gold (62,5%, operador) y Shandong Gold (37,5%)",
       estado: "Operación",
-      descripcion: "En producción desde 2005, es una de las minas de oro más importantes de Sudamérica. Mantiene inversiones sostenidas y exploración en zonas aledañas; se evalúan sinergias logísticas con los proyectos cupríferos del distrito Vicuña."
+      descripcion: "En producción desde 2005, es una de las minas de oro más importantes de Sudamérica. La ampliación de las fases 8 y 9 del sistema de lixiviación obtuvo aprobación RIGI mediante Resolución 413/2026."
     },
     {
       nombre: "Casposo",
@@ -27,19 +28,21 @@ export const proyectos = [
     },
     {
       nombre: "Los Azules",
+      fuente: "https://www.sec.gov/Archives/edgar/data/314203/000110465926091284/mux-20260630x10q.htm",
       ubicacion: "Departamento Calingasta",
       mineral: "Cobre",
       empresa: "McEwen Copper (con Rio Tinto, Stellantis y Mitsubishi como accionistas)",
-      estado: "Aprobado en RIGI – Evaluación ambiental en curso",
-      descripcion: "Primer proyecto minero aprobado en el RIGI (2024). Uno de los yacimientos de cobre más grandes del mundo, a 3.500 msnm. Inversión proyectada de USD 2.700 millones; construcción estimada hacia 2027 y primera producción al cierre de la década."
+      estado: "Factibilidad completada / preparación de decisión de inversión",
+      descripcion: "DIA de explotación otorgada en diciembre de 2024 y RIGI aprobado en septiembre de 2025. Según el informe trimestral de McEwen al 30 de junio de 2026, avanza la ingeniería y preparación de la decisión final de inversión. Inversión total registrada en el monitor RIGI: USD 2.672 millones."
     },
     {
       nombre: "Vicuña (Josemaría + Filo del Sol)",
+      fuente: "https://caem.com.ar/storage/2026/10/202607-reporte-mensual-de-datos-y-analisis-del-sector-minero-caem.pdf",
       ubicacion: "Departamento Iglesia (frontera con Chile)",
       mineral: "Cobre, oro y plata",
       empresa: "Vicuña Corp (Lundin Mining y BHP, 50/50)",
       estado: "Estudio de factibilidad / preparación para construcción",
-      descripcion: "Integración de Josemaría y Filo del Sol en un único desarrollo cuprífero con economías de escala compartidas. Estudio de factibilidad e ingeniería básica 2025-2026; inversión estimada superior a USD 5.000 millones; emplazado a más de 4.000 msnm."
+      descripcion: "Integración de Josemaría y Filo del Sol en un único desarrollo cuprífero con economías de escala compartidas. Estudio de factibilidad e ingeniería básica 2025-2026; RIGI aprobado según reporte CAEM de julio de 2026, que informa USD 9.700 millones; emplazado a más de 4.000 msnm."
     },
     {
       nombre: "Luna Huasi",
@@ -67,11 +70,12 @@ export const proyectos = [
     },
     {
       nombre: "Gualcamayo",
+      fuente: "https://monitor-rigi-desip-iiep.github.io/RIGI/aprobados.html",
       ubicacion: "Departamento Jáchal",
       mineral: "Oro y plata",
-      empresa: "Grupo AISA (España) / Minera Andes de Oro",
+      empresa: "Minas Argentinas S.A.",
       estado: "Evaluación de reactivación / exploración avanzada",
-      descripcion: "Proyecto con alto potencial en carbonatos profundos. Fase de evaluación de la zona subterránea y reactivación con miras a una producción sostenible en el norte sanjuanino."
+      descripcion: "El proyecto Carbonatos Profundos obtuvo aprobación RIGI mediante Resolución 6/2026, con inversión total registrada de USD 665 millones. El avance operativo actual requiere verificación adicional."
     },
     {
       nombre: "Chita",
