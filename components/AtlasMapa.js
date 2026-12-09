@@ -2,6 +2,10 @@ import { useState } from 'react';
 
 // Coordenadas de referencia, no límites de concesiones.
 const puntos = {
+  "Luna Huasi": {"lat":-28.41944,"lon":-69.62305,"fuente":"https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp25907.html"},
+  "Chita": {"lat":-30.548957,"lon":-69.52001,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4555/Actualizaci%C3%B3n%20geol%C3%B3gica%20y%20econ%C3%B3mica%20de%20recursos%20minerales%20de%20Argentina.%20ORO.pdf?isAllowed=y&sequence=1#page=19"},
+  "Sayanca": {"lat":-30.1575016,"lon":-69.7244835,"fuente":"https://web.sanjuan.gob.ar/ipeem/?page_id=502"},
+  "San Francisco": {"lat":-30.83333,"lon":-69.59444,"fuente":"https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp3193.html"},
   "Casposo": {"lat":-31.20805,"lon":-69.635,"fuente":"https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp11336.html"},
   "Pachón": {"lat":-31.755,"lon":-70.43,"fuente":"https://sigam.segemar.gov.ar/segedoc/res/img/sigam_yacimientos/dp3206.html"},
   "Del Carmen": {"lat":-30.009444444444444,"lon":-69.915,"fuente":"https://repositorio.segemar.gov.ar/bitstream/handle/308849217/4556/Base%20de%20datos%20de%20yacimientos%20de%20la%20Rep%C3%BAblica%20Argentina.%20Informe%20anual%202024.pdf?isAllowed=y&sequence=1#page=15"},
